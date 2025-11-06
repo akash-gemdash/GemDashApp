@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Gem Dash - Playtime Arena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <h1>GEM DASH</h1>
+            <small>Playtime Arena</small>
+        </div>
+        <div class="h-right">
+            <div class="currency-bar">
+                <span id="diamondCount" class="chip"><i class="fas fa-gem" style="color: var(--safe);"></i> 0</span>
+                <span id="ecCount" class="chip"><i class="fas fa-bolt" style="color: var(--accent);"></i> 500</span>
+            </div>
+            <button class="icon-btn" id="btnLeagues">🏆</button>
+            <button class="icon-btn" id="btnShop">💰</button>
+            <button class="icon-btn" id="btnBarracks">🛡️</button>
+        </div>
+    </div>
+
+    <div id="lobbyScreen" class="screen active">
+        <div class="home-lobby-container">
+            <div class="panel arena-preview">
+                <span style="font-size:24px; color:#fff; font-weight:900;">PLAYTIME ARENA</span>
+            </div>
+
+            <div class="play-section">
+                <div class="bigplay">
+                    <div class="playbtn primary-btn" onclick="openScreen('matchScreen')">START MATCH</div>
+                </div>
+                <div class="chests-area">
+                    <div class="card chest-card">
+                        <div class="small-muted">CHESTS</div>
+                        <div id="lobbyChestTimer">2H 13M</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel collectors">
+                <h3 style="color: var(--muted);">Top Collectors</h3>
+                <div id="collectorList">
+                    </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="matchScreen" class="screen">
+        <div class="field">
+            <div class="relic-center">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div id="matchUnits">
+                </div>
+        </div>
+        
+        <div class="match-hud">
+            <div class="match-timer-display">
+                <span id="matchTimer">60</span>
+                <div class="small-muted">Golden Rush: <b id="goldenRush">No</b></div>
+            </div>
+            <div class="ability-tray">
+                <button class="primary-btn ability-btn" id="abilityMystic">MYSTIC SHIELD</button>
+                <button class="primary-btn ability-btn" id="specialMoveBtn">GEM BLITZ (1/GAME)</button>
+            </div>
+        </div>
+        <div id="matchLog">Match log shows here...</div>
+    </div>
+
+    <div class="modal-bg" id="barracksScreen">
+        <div class="sheet">
+            <button class="close-x" onclick="openScreen('lobbyScreen')">✕</button>
+            <h2>CHARACTER BARRACKS</h2>
+            <div class="panel" id="selectedCharPanel"></div>
+            <button class="primary-btn" id="unlockBtn" style="display: none;"></button>
+            <h3 style="color: var(--muted);">YOUR ROSTER (30)</h3>
+            <div id="barracksGrid"></div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="treasureHallScreen">
+        <div class="sheet">
+            <button class="close-x" onclick="openScreen('lobbyScreen')">✕</button>
+            <h2>TREASURE HALL</h2>
+            <div class="panel">
+                <h3>Daily Gifts</h3>
+                <div class="gift-grid"></div>
+                <button class="primary-btn" id="dailyClaimBtn"></button>
+            </div>
+            <div class="panel">
+                <h3>Treasure Chest</h3>
+                <div id="chestCountDisplay"></div>
+                <button class="primary-btn" id="openChestBtn"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="leaguesScreen">
+        <div class="sheet">
+            <button class="close-x" onclick="openScreen('lobbyScreen')">✕</button>
+            <h2>ARENA STATS</h2>
+            <div class="panel">
+                <h3>Your Profile</h3>
+                <div id="profileName"></div>
+                <div id="profileDiamonds"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
